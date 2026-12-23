@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Government School Resource Monitoring System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+/* Header */
+
+header {
+    background: #174b82;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+header p {
+    margin-top: 10px;
+}
+
+/* Navigation */
+
+nav {
+    background: #12365c;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: inline-block;
+}
+
+nav a:hover {
+    background: #397bb9;
+    border-radius: 5px;
+}
+
+/* Main */
+
+.container {
+    width: 90%;
+    margin: 30px auto;
+}
+
+h2 {
+    color: #174b82;
+    margin-bottom: 20px;
+}
+
+/* Dashboard Cards */
+
+.dashboard {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.card {
+    flex: 1;
+    min-width: 180px;
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+.card h3 {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 30px;
+    color: #174b82;
+    font-weight: bold;
+}
+
+/* Registration Form */
+
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background: #174b82;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #286ba8;
+}
+
+/* Resource Table */
+
+.table-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+}
+
+th {
+    background: #174b82;
+    color: white;
+}
+
+.available {
+    color: green;
+    font-weight: bold;
+}
+
+.shortage {
+    color: red;
+    font-weight: bold;
+}
+
+/* Footer */
+
+footer {
+    background: #12365c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    nav a {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    .dashboard {
+        flex-direction: column;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Government School Resource Monitoring System</h1>
+    <p>Digital Platform for School Resource Management</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#school">School Registration</a>
+    <a href="#resources">Resources</a>
+</nav>
+
+<div class="container" id="home">
+
+    <h2 id="dashboard">Admin Dashboard</h2>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Schools</h3>
+            <p>25</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Resources</h3>
+            <p>500</p>
+        </div>
+
+        <div class="card">
+            <h3>Available Items</h3>
+            <p>420</p>
+        </div>
+
+        <div class="card">
+            <h3>Shortage Items</h3>
+            <p>80</p>
+        </div>
+
+    </div>
+
+    <!-- School Registration -->
+
+    <div class="form-box" id="school">
+
+        <h2>School Registration</h2>
+
+        <form>
+
+            <input type="text"
+            placeholder="Enter School Name" required>
+
+            <input type="text"
+            placeholder="Enter School ID" required>
+
+            <input type="text"
+            placeholder="Enter School Location" required>
+
+            <input type="text"
+            placeholder="Enter Principal Name" required>
+
+            <button type="submit">Register School</button>
+
+        </form>
+
+    </div>
+
+    <!-- Resource Management -->
+
+    <div class="form-box" id="resources">
+
+        <h2>Resource Management</h2>
+
+        <form>
+
+            <select required>
+                <option value="">Select Resource</option>
+                <option>Books</option>
+                <option>Computers</option>
+                <option>Benches</option>
+                <option>Laboratory Equipment</option>
+                <option>Sports Equipment</option>
+            </select>
+
+            <input type="number"
+            placeholder="Available Quantity" required>
+
+            <input type="number"
+            placeholder="Required Quantity" required>
+
+            <button type="submit">Add Resource</button>
+
+        </form>
+
+    </div>
+
+    <!-- Resource Details -->
+
+    <h2>School Resource Availability Details</h2>
+
+    <div class="table-box">
+
+        <table>
+
+            <tr>
+                <th>School Name</th>
+                <th>Resource</th>
+                <th>Available</th>
+                <th>Required</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Government School A</td>
+                <td>Books</td>
+                <td>200</td>
+                <td>200</td>
+                <td class="available">Available</td>
+            </tr>
+
+            <tr>
+                <td>Government School B</td>
+                <td>Computers</td>
+                <td>10</td>
+                <td>25</td>
+                <td class="shortage">Shortage</td>
+            </tr>
+
+            <tr>
+                <td>Government School C</td>
+                <td>Benches</td>
+                <td>50</td>
+                <td>70</td>
+                <td class="shortage">Shortage</td>
+            </tr>
+
+            <tr>
+                <td>Government School D</td>
+                <td>Books</td>
+                <td>150</td>
+                <td>100</td>
+                <td class="available">Available</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Government School Resource Monitoring System</p>
+    <p>Developed for Educational Resource Management</p>
+</footer>
+
+</body>
+</html>
